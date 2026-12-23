@@ -572,6 +572,8 @@ void TypedefInfo::merge(TypedefInfo &&Other) {
     IsUsing = Other.IsUsing;
   if (Underlying.Type.Name == "")
     Underlying = Other.Underlying;
+  if (TypeDeclaration.empty())
+    TypeDeclaration = Other.TypeDeclaration;
   if (!Template && Other.Template)
     Template = TemplateInfo(*Other.Template, getPersistentArena());
   SymbolInfo::merge(std::move(Other));

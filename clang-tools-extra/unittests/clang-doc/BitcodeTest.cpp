@@ -232,6 +232,7 @@ TEST_F(BitcodeTest, emitTypedefInfoBitcode) {
 
   I.DefLoc = Location(10, 10, "test.cpp");
   I.Underlying = TypeInfo("unsigned");
+  I.TypeDeclaration = "using MyInt = unsigned";
   I.IsUsing = true;
 
   CommentInfo BlankChildren[] = {CommentInfo(CommentKind::CK_TextComment)};

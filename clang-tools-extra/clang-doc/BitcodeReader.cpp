@@ -274,6 +274,8 @@ static llvm::Error parseRecord(const Record &R, unsigned ID,
     return decodeRecord(R, I->DefLoc, Blob);
   case TYPEDEF_IS_USING:
     return decodeRecord(R, I->IsUsing, Blob);
+  case TYPEDEF_TYPE_DECLARATION:
+    return decodeRecord(R, I->TypeDeclaration, Blob);
   default:
     return llvm::createStringError(llvm::inconvertibleErrorCode(),
                                    "invalid field for TypedefInfo");

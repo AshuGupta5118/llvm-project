@@ -224,6 +224,7 @@ static const IndexedMap<RecordIdDsc, RecordIdToIndexFunctor> RecordIdNameMap =
           {TYPEDEF_NAME, {"Name", &genStringAbbrev}},
           {TYPEDEF_DEFLOCATION, {"DefLocation", &genLocationAbbrev}},
           {TYPEDEF_IS_USING, {"IsUsing", &genBoolAbbrev}},
+          {TYPEDEF_TYPE_DECLARATION, {"TypeDeclaration", &genStringAbbrev}},
           {CONCEPT_USR, {"USR", &genSymbolIdAbbrev}},
           {CONCEPT_NAME, {"Name", &genStringAbbrev}},
           {CONCEPT_IS_TYPE, {"IsType", &genBoolAbbrev}},
@@ -278,7 +279,8 @@ static const BlockToIdList RecordsByBlock[] = {
      {ENUM_VALUE_NAME, ENUM_VALUE_VALUE, ENUM_VALUE_EXPR}},
     // Typedef Block
     {BI_TYPEDEF_BLOCK_ID,
-     {TYPEDEF_USR, TYPEDEF_NAME, TYPEDEF_DEFLOCATION, TYPEDEF_IS_USING}},
+     {TYPEDEF_USR, TYPEDEF_NAME, TYPEDEF_DEFLOCATION, TYPEDEF_IS_USING,
+      TYPEDEF_TYPE_DECLARATION}},
     // Namespace Block
     {BI_NAMESPACE_BLOCK_ID,
      {NAMESPACE_USR, NAMESPACE_NAME, NAMESPACE_PATH, NAMESPACE_PARENT_USR}},
@@ -531,6 +533,7 @@ void ClangDocBitcodeWriter::emitBlock(const TypedefInfo &T) {
   if (T.Template)
     emitBlock(*T.Template);
   emitRecord(T.IsUsing, TYPEDEF_IS_USING);
+  emitRecord(T.TypeDeclaration, TYPEDEF_TYPE_DECLARATION);
   emitBlock(T.Underlying);
 }
 

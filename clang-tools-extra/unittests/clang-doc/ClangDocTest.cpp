@@ -200,6 +200,7 @@ void CheckEnumInfo(const EnumInfo *Expected, const EnumInfo *Actual) {
 void CheckTypedefInfo(const TypedefInfo *Expected, const TypedefInfo *Actual) {
   CheckSymbolInfo(Expected, Actual);
   EXPECT_EQ(Expected->IsUsing, Actual->IsUsing);
+  EXPECT_EQ(Expected->TypeDeclaration, Actual->TypeDeclaration);
   CheckTypeInfo(&Expected->Underlying, &Actual->Underlying);
 }
 
